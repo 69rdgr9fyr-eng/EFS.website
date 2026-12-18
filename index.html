@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081A33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EFS">
+<meta name="mobile-web-app-capable" content="yes">
+<title>EFS Facilities Services</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Ctext x='34' y='64' text-anchor='middle' font-family='Arial Black' font-weight='900' font-size='40' fill='%230B2242'%3EEFS%3C/text%3E%3Cpolygon points='67,22 90,50 67,78' fill='%23C6D92E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  if (!window.supabase) {
+    document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+  }
+</script>
+<style>
+:root{
+  --navy:#0B2242; --navy-deep:#06152B; --lime:#C6D92E; --lime-bright:#D7EB3A;
+  --lime-soft:#ECF4D2; --gray-soft:#F1F4F8;
+  --green-soft:#E7F5E9; --green-border:#4FA862; --red-soft:#FDE8E8; --red:#D93025;
+  --amber-soft:#FFF4D6; --amber:#8A5E00;
+  --bg:#F6F8FC; --text:#0B2242; --muted:#6B7A90;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;padding:0;font-family:'Cairo',Arial,sans-serif;background:#DCE3EE;color:var(--text);-webkit-text-size-adjust:100%}
+body{display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(11,34,66,.22)}
+.hidden{display:none!important}
+input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
+
+/* ===== شاشة الدخول ===== */
+#loginScreen{
+  position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 20% 10%,#163C73 0%,#081A33 55%,#040E1E 100%);
+  overflow:hidden;
+}
+.login-bg-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important}
+.login-bg-svg *{pointer-events:none!important}
+.login-content-layer{position:relative;z-index:2;flex:1;display:flex;flex-direction:column}
+.login-hero{padding:calc(34px + env(safe-area-inset-top)) 20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo-badge{
+  background:#ffffff;border-radius:18px;padding:12px 20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 38px rgba(0,0,0,.42), 0 1px 0 rgba(255,255,255,.9) inset;
+  border:1px solid rgba(255,255,255,.85);
+  cursor:pointer;direction:ltr;unicode-bidi:isolate;
+  user-select:none;-webkit-user-select:none;position:relative;z-index:10;
+}
+.logo-badge svg{pointer-events:none!important}
+.login-hero .efs-svg{width:220px;height:auto;display:block}
+.login-tagline{margin-top:12px;display:flex;align-items:center;gap:8px;color:#BBD1EF;font-size:12px;font-weight:700}
+.login-tagline i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+.login-card-wrap{
+  position:relative;margin:10px 16px calc(18px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:28px;padding:24px 20px 22px;
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(198,217,46,.22);
+  overflow:hidden;
+}
+.login-card-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0B2242 0%,#C6D92E 50%,#0B2242 100%)}
+.login-title{text-align:center;font-size:24px;font-weight:900;color:var(--navy);margin:2px 0 6px}
+.login-subtitle{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 20px}
+
+.field{position:relative;margin-bottom:14px}
+.field select,.field input{
+  width:100%;height:58px;border-radius:16px;border:1.5px solid #CFDBEB;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F3F7FC 100%);
+  padding:0 50px 0 16px;font-size:16px;font-weight:800;color:var(--navy);outline:none;
+  appearance:none;-webkit-appearance:none;transition:.22s;
+  box-shadow:inset 0 2px 4px rgba(11,34,66,.05), 0 2px 6px rgba(11,34,66,.04);
+}
+.field select:focus,.field input:focus{border-color:var(--lime);background:#fff;box-shadow:0 0 0 4px rgba(198,217,46,.28)}
+.field .icon{
+  position:absolute;top:50%;transform:translateY(-50%);right:15px;width:30px;height:30px;
+  border-radius:9px;background:rgba(11,34,66,.06);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+
+.btn-lime{
+  position:relative;overflow:hidden;width:100%;height:58px;border-radius:16px;border:none;
+  background:linear-gradient(135deg,#D9EE3B 0%,#C6D92E 45%,#A8BC16 100%);
+  color:var(--navy);font-size:19px;font-weight:900;cursor:pointer;
+  box-shadow:0 10px 24px rgba(198,217,46,.45), 0 2px 0 rgba(255,255,255,.55) inset;
+  transition:.16s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;
+}
+.btn-lime::after{content:'';position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:btnShine 3.4s infinite}
+@keyframes btnShine{0%{left:-120%}45%{left:130%}100%{left:130%}}
+.btn-lime:active{transform:scale(.975)}
+.btn-lime:disabled{opacity:.7}
+
+.btn-navy{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:14.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.login-err{background:var(--red-soft);color:var(--red);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:800;margin-bottom:12px;text-align:center}
+
+.topbar{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:25;border-radius:0 0 16px 16px;box-shadow:0 4px 16px rgba(11,34,66,.2)}
+.topbar-group{display:flex;align-items:center;gap:8px}
+.topbar .logo-badge{padding:4px 8px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.2);border:none}
+.topbar .efs-svg{width:88px;height:auto;display:block}
+.role-pill{background:var(--lime);color:var(--navy);font-size:11.5px;font-weight:900;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.icon-btn{width:37px;height:37px;border-radius:11px;border:none;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900;font-size:12px}
+
+.content{flex:1;padding:16px 14px calc(105px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.head-row h1{margin:0;font-size:21px;font-weight:900;color:var(--navy)}
+.btn-outline{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #C8D3E2;color:var(--navy);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:13px;cursor:pointer}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
+.stat-card{border-radius:20px;padding:14px 13px;display:flex;align-items:center;justify-content:space-between;min-height:92px}
+.stat-card.done{background:var(--lime-soft)}
+.stat-card.remain{background:var(--gray-soft)}
+.stat-card .lbl{font-size:13px;font-weight:800;color:#364A66;margin-bottom:3px}
+.stat-card .num{font-size:30px;font-weight:900;color:var(--navy);line-height:1.1}
+.stat-card .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.68);color:var(--navy)}
+
+.floor-card{background:#fff;border-radius:22px;padding:15px;margin-bottom:13px;box-shadow:0 4px 18px rgba(11,34,66,.06);border:1px solid #EDF1F7}
+.floor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.floor-title{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:900;color:var(--navy)}
+.chev-btn{width:33px;height:33px;border-radius:10px;border:none;background:#F1F4F8;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.chev-btn.open{transform:rotate(180deg)}
+.badge-need{display:inline-flex;align-items:center;gap:5px;background:var(--red-soft);color:var(--red);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
+.badge-done{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:#227438;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
+.badge-prog{display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
+.floor-body{margin-top:12px;padding-top:12px;border-top:1px solid #EDF1F7}
+.pill-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:9px;-webkit-overflow-scrolling:touch}
+.pill{border:1.5px solid #D6DFEA;background:#F8FAFD;color:var(--navy);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:10px}
+.photo-box{border-radius:16px;height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;overflow:hidden;font-size:14px;font-weight:900;color:var(--navy);border:1.5px solid transparent;background:#F3F6FA}
+.photo-box.before{border-color:#D5DFEB}
+.photo-box.after{background:var(--green-soft);border-color:var(--green-border)}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-box .lbl-tag{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px}
+.photo-box.has-img .lbl-tag{background:rgba(11,34,66,.8);color:#fff;padding:5px 10px;border-radius:10px}
+.note-input{width:100%;height:44px;border-radius:12px;border:1px solid #DCE3EE;background:#FAFCFF;padding:0 12px;font-size:16px;font-weight:600;margin-bottom:10px;outline:none;color:var(--navy)}
+.action-row{display:flex;gap:8px;margin-top:2px}
+.action-row .btn-lime{flex:1.15;height:48px;font-size:15px;margin-top:0}
+.action-row .btn-navy{flex:1;height:48px;font-size:14px;padding:0 8px}
+.today-rec{margin-top:10px;padding-top:10px;border-top:1px dashed #E2E8F0}
+.rec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;font-size:12px;border-bottom:1px solid #F1F4F8}
+.rec-row:last-child{border-bottom:none}
+.rec-thumbs{display:flex;gap:5px;align-items:center}
+.rec-thumbs img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid #E2E8F0}
+.del-btn{border:none;background:var(--red-soft);color:var(--red);padding:5px 8px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:430px;background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -6px 20px rgba(11,34,66,.22)}
+.nav-item{background:transparent;border:none;color:rgba(255,255,255,.75);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border-radius:14px;cursor:pointer}
+.nav-item.active{background:var(--lime);color:var(--navy);font-weight:900}
+
+.panel-card{background:#fff;border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:0 4px 18px rgba(11,34,66,.06);border:1px solid #EDF1F7}
+.panel-card h3{margin:0 0 12px;font-size:16px;font-weight:900;color:var(--navy)}
+.req-card{background:#fff;border-radius:18px;padding:14px;margin-bottom:11px;border:1px solid #EDF1F7;box-shadow:0 3px 14px rgba(11,34,66,.05)}
+.req-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.badge-open{background:#FFF4D6;color:#8A5E00;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.badge-prog2{background:#E0ECFF;color:#1D4E9E;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.badge-fixed{background:var(--green-soft);color:#227438;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.small-btn{border:none;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
+.small-btn.lime{background:var(--lime);color:var(--navy)}
+.small-btn.red{background:var(--red-soft);color:var(--red)}
+.staff-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #EEF2F7}
+.staff-row:last-child{border-bottom:none}
+.staff-info b{display:block;font-size:14px;color:var(--navy)}
+.staff-info span{font-size:11.5px;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:#F1F5FA;color:#334966;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;cursor:pointer}
+.chip.sel{background:var(--lime);color:var(--navy);font-weight:900}
+.modal-back{position:fixed;inset:0;background:rgba(11,34,66,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.modal{width:100%;max-width:430px;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 14px;font-size:19px;font-weight:900;color:var(--navy)}
+.form-row{margin-bottom:11px}
+.form-row label{display:block;font-size:12px;font-weight:800;color:#3C506D;margin-bottom:5px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border-radius:12px;border:1.5px solid #D6DFEA;background:#F9FBFD;padding:10px 12px;font-size:16px;font-weight:700;color:var(--navy);outline:none}
+.form-row textarea{min-height:76px;resize:vertical}
+.toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#1F7A3E}.toast.err{background:#B92B27}
+.empty{text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:18px 8px}
+.handover-item{border:1.5px solid #F0D58C;background:#FFFDF5;border-radius:16px;padding:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="efsBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#195899"/><stop offset="45%" stop-color="#0A356B"/><stop offset="100%" stop-color="#031A3B"/>
+    </linearGradient>
+    <linearGradient id="efsGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7F03B"/><stop offset="55%" stop-color="#B5CE1E"/><stop offset="100%" stop-color="#8FA90E"/>
+    </linearGradient>
+    <linearGradient id="efsSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F4F8"/><stop offset="55%" stop-color="#C2CAD4"/><stop offset="100%" stop-color="#8E99A8"/>
+    </linearGradient>
+    <g id="efs-official-logo">
+      <path d="M44,24 H116 V42 H66 V51.5 H105 V68.5 H66 V78 H116 V96 H44 Z" fill="url(#efsBlue)"/>
+      <path d="M126,24 H197 V42 H148 V53 H188 V70.5 H148 V96 H126 Z" fill="url(#efsBlue)"/>
+      <path d="M275,44 C273,29 258,22 237,22 C213,22 201,32 201,46 C201,61 215,67 238,72 C252,75 258,77.5 258,83.5 C258,88.5 250,91 238,91 C225,91 216,87 214,79 H192 C193,94 208,100 237,100 C263,100 279,90 279,76 C279,61 265,55 241,50 C227,47 221,44.5 221,39 C221,34.5 228,32 239,32 C250,32 257,35.5 259,44 Z" fill="url(#efsBlue)"/>
+      <polygon points="294,21 319,60.5 294,100" fill="url(#efsBlue)"/>
+      <polygon points="296.5,24 321,60.5 296.5,97" fill="#ffffff" opacity=".92"/>
+      <polygon points="296,21 318.5,60.5 296,100" fill="url(#efsBlue)"/>
+      <polygon points="303,19 389,60.5 325,60.5" fill="url(#efsGreen)"/>
+      <polygon points="325,62.5 389,60.5 304,102" fill="url(#efsSilver)"/>
+      <text x="220" y="122" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.2" fill="#0B2242" textLength="204" lengthAdjust="spacing">FACILITIES SERVICES</text>
+    </g>
+  </defs>
+</svg>
+
+<div class="app">
+  <section id="loginScreen">
+    <svg class="login-bg-svg" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="deepBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0A2144"/><stop offset="50%" stop-color="#071831"/><stop offset="100%" stop-color="#041022"/></linearGradient>
+        <radialGradient id="limeGlow" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#C6D92E" stop-opacity=".26"/><stop offset="100%" stop-color="#C6D92E" stop-opacity="0"/></radialGradient>
+        <pattern id="gridPattern" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#5D8FD6" stroke-opacity=".12" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="430" height="860" fill="url(#deepBg)"/>
+      <rect width="430" height="860" fill="url(#gridPattern)"/>
+      <rect width="430" height="860" fill="url(#limeGlow)"/>
+      <g opacity=".2" fill="#6BA4F2"><rect x="18" y="95" width="54" height="650" rx="4"/><rect x="80" y="145" width="64" height="600" rx="4"/><rect x="296" y="125" width="56" height="620" rx="4"/><rect x="360" y="85" width="52" height="660" rx="4"/></g>
+      <path d="M0,210 C130,160 290,250 430,195 L430,215 C290,270 130,180 0,230 Z" fill="#C6D92E" opacity=".14"/>
+      <path d="M0,640 C150,690 290,610 430,665 L430,860 L0,860 Z" fill="#C6D92E" opacity=".1"/>
+      <circle cx="395" cy="300" r="65" fill="none" stroke="#C6D92E" stroke-opacity=".2" stroke-width="2"/>
+      <circle cx="35" cy="520" r="85" fill="none" stroke="#5D8FD6" stroke-opacity=".18" stroke-width="2"/>
+    </svg>
+
+    <div class="login-content-layer">
+      <div class="login-hero">
+        <div class="logo-badge" id="logoTrigger">
+          <svg class="efs-svg" viewBox="0 0 440 138"><use href="#efs-official-logo"/></svg>
+        </div>
+        <div class="login-tagline"><i></i><span>إدارة النظافة • الصيانة • تشغيل المرافق</span><i></i></div>
+      </div>
+
+      <div class="login-card-wrap">
+        <h2 class="login-title" id="loginTitle">نظام العمليات</h2>
+        <div class="login-subtitle" id="loginSubtitle">سجّل دخولك لمتابعة عمليات اليوم</div>
+        <div id="loginErr" class="login-err hidden"></div>
+
+        <div id="staffLoginBox">
+          <div class="field">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <select id="staffSelect"><option value="">اختر اسمك</option></select>
+          </div>
+          <div class="field">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+            <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="رقم PIN">
+          </div>
+          <button class="btn-lime" id="loginBtn"><span>دخول</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+
+        <div id="adminLoginBox" class="hidden">
+          <div class="field">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN المسؤول 👑">
+          </div>
+          <button class="btn-lime" id="adminLoginBtn"><span>دخول المسؤول 👑</span></button>
+          <button class="small-btn" style="width:100%;margin-top:10px;background:#EEF2F7;color:var(--navy)" id="backStaffBtn">رجوع لدخول الموظفين</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appScreen" class="hidden" style="display:flex;flex-direction:column;min-height:100vh;min-height:100dvh">
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="logo-badge"><svg class="efs-svg" viewBox="0 0 440 138"><use href="#efs-official-logo"/></svg></div>
+        <span class="role-pill" id="rolePill">المدير الرئيسي</span>
+      </div>
+      <div class="topbar-group">
+        <button class="icon-btn" id="langBtn">EN</button>
+        <button class="icon-btn" id="logoutBtn" title="خروج"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="tab-clean">
+        <div class="head-row">
+          <h1 id="cleanTitle">عمليات اليوم</h1>
+          <button class="btn-outline" id="manageTeamBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><path d="M19 8v6M16 11h6"/></svg><span id="manageTeamLbl">إدارة الفريق</span></button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card done"><div><div class="lbl" id="statDoneLbl">تم التنظيف</div><div class="num" id="statDone">0</div></div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div></div>
+          <div class="stat-card remain"><div><div class="lbl" id="statRemainLbl">متبقي</div><div class="num" id="statRemain">0</div></div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l7-7"/><path d="M11 13l6-9 4 3-6 9z"/><path d="M3 21h7"/></svg></div></div>
+        </div>
+        <div id="floorsContainer"></div>
+      </div>
+
+      <div id="tab-handover" class="hidden">
+        <div class="head-row"><h1 id="handoverTitle">التسليم المسائي</h1></div>
+        <div class="panel-card"><h3 id="pendingHandoversTitle">عمليات مرحّلة للشفت المسائي ⏳</h3><div id="pendingHandoversList"></div></div>
+        <div class="panel-card"><h3 id="handoverRemainTitle">الطوابق المتبقية للشفت المسائي</h3><div id="handoverRemainList"></div></div>
+        <div class="panel-card"><h3 id="handoverNoteTitle">إضافة ملاحظة تسليم</h3><textarea id="handoverNoteInput" class="note-input" style="height:80px;padding:10px 12px" placeholder="اكتب ملاحظات التسليم المسائي..."></textarea><button class="btn-lime" style="height:48px;font-size:15px" id="saveHandoverBtn">حفظ ملاحظة التسليم</button></div>
+        <div class="panel-card"><h3 id="todayOpsTitle">سجل عمليات اليوم</h3><div id="todayOpsList"></div></div>
+      </div>
+
+      <div id="tab-reqs" class="hidden">
+        <div class="head-row"><h1 id="reqsTitle">الصيانة</h1></div>
+        <div class="panel-card">
+          <h3 id="newReqTitle">إنشاء طلب صيانة</h3>
+          <div class="form-row"><label id="lblReqFloor">الطابق</label><select id="reqFloor"></select></div>
+          <div class="form-row"><label id="lblReqProblem">وصف المشكلة</label><textarea id="reqProblem" placeholder="اكتب تفاصيل المشكلة..."></textarea></div>
+          <div class="form-row"><label id="lblReqPhoto">صورة المشكلة (اختياري)</label><input type="file" id="reqPhoto" accept="image/*" style="padding:8px;background:#fff"></div>
+          <button class="btn-lime" style="height:50px;font-size:16px" id="createReqBtn">إرسال طلب الصيانة</button>
+        </div>
+        <div id="reqsList"></div>
+      </div>
+
+      <div id="tab-team" class="hidden">
+        <div class="head-row"><h1 id="teamTitle">الفريق</h1><button class="btn-outline" id="addStaffBtn" style="display:none">+ <span id="addStaffLbl">إضافة موظف / مدير</span></button></div>
+        <div id="teamList"></div>
+        <div class="panel-card" id="settingsCard" style="display:none">
+          <h3 id="settingsTitle">إعدادات الموقع</h3>
+          <div class="form-row"><label id="lblFloors">الطوابق (كل سطر طابق)</label><textarea id="floorsInput" style="min-height:110px"></textarea></div>
+          <div class="form-row"><label id="lblOpsMgr">مدير العمليات</label><select id="opsMgrSelect"></select></div>
+          <button class="btn-lime" style="height:48px;font-size:15px" id="saveSettingsBtn">حفظ الإعدادات</button>
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:12px;line-height:1.7" id="cleanupInfo">الحذف الأسبوعي التلقائي: كل جمعة 03:00 فجراً بتوقيت الأردن (يحذف الصور والعمليات والطلبات ويحتفظ بحسابات الموظفين).</div>
+        </div>
+        <div class="panel-card">
+          <h3 id="myPinTitle">تغيير رقم PIN الخاص بي</h3>
+          <div class="form-row"><label id="lblOldPin">رقم PIN الحالي</label><input id="oldPinInput" type="password" inputmode="numeric"></div>
+          <div class="form-row"><label id="lblNewPin">رقم PIN الجديد</label><input id="newPinInput" type="password" inputmode="numeric"></div>
+          <button class="btn-lime" style="height:48px;font-size:15px" id="changePinBtn">تحديث رقم PIN</button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="clean"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l7-7"/><path d="M11 13l6-9 4 3-6 9z"/><path d="M3 21h7"/></svg><span id="navClean">النظافة</span></button>
+      <button class="nav-item" data-tab="handover"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg><span id="navHandover">التسليم</span></button>
+      <button class="nav-item" data-tab="reqs"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.8-2.8 2.3-2.7z"/></svg><span id="navReqs">الصيانة</span></button>
+      <button class="nav-item" data-tab="team"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><circle cx="17" cy="9" r="3"/><path d="M19 21v-1a4 4 0 00-3-3.8"/></svg><span id="navTeam">الفريق</span></button>
+    </nav>
+  </section>
+
+  <div id="modalBack" class="modal-back hidden"><div class="modal" id="modalBox"></div></div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://sgbucofultslhjtejhmt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3wtMHCDWwTKpg_DP-zDTyA_vdXKMKGN";
+
+let sb = null;
+try {
+  if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} catch(e) { console.error('Supabase SDK init failed, using fetch fallback', e); }
+
+// دالة RPC بديلة بـ fetch مباشر (تضمن عمل الأسماء والدخول حتى لو مكتبة CDN ما اشتغلت)
+async function rpcCall(fn, args) {
+  if (sb) {
+    try {
+      const r = await sb.rpc(fn, args || {});
+      if (!r.error || fn === 'efs_get_staff_list') return r;
+    } catch(e) {}
+  }
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify(args || {})
+    });
+    if (!res.ok) return { data: null, error: await res.text() };
+    const data = await res.json();
+    return { data, error: null };
+  } catch(e) {
+    return { data: null, error: e.message || 'network error' };
+  }
+}
+
+async function uploadPhoto(file, folder) {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+  if (sb) {
+    const { error } = await sb.storage.from('efs-media').upload(path, file, { upsert:true, contentType:file.type });
+    if (!error) {
+      const { data } = sb.storage.from('efs-media').getPublicUrl(path);
+      return data.publicUrl;
+    }
+  }
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/efs-media/${path}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': file.type || 'image/jpeg',
+      'x-upsert': 'true'
+    },
+    body: file
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return `${SUPABASE_URL}/storage/v1/object/public/efs-media/${path}`;
+}
+
+const I18N = {
+  ar: {
+    loginTitle:"نظام العمليات", loginSub:"سجّل دخولك لمتابعة عمليات اليوم", chooseName:"اختر اسمك", pinPlaceholder:"رقم PIN", loginBtn:"دخول",
+    roles:{site_admin:"المدير الرئيسي",ops_manager:"مدير العمليات",cleaner:"موظف نظافة",maintenance:"فني صيانة",evening:"موظف مسائي",staff:"موظف"},
+    cleanTitle:"عمليات اليوم",manageTeam:"إدارة الفريق",statDone:"تم التنظيف",statRemain:"متبقي",
+    needClean:"بحاجة للتنظيف",doneClean:"تم التنظيف اليوم",pendingEvening:"مرحّل للمسائي",
+    kindGeneral:"نظافة عامة",kindRest:"حمامات",kindOffices:"مكاتب",kindBins:"سلات",kindStairs:"درج ومصعد",
+    beforeImg:"صورة قبل",afterImg:"صورة جاهز",notePlaceholder:"ملاحظة (اختياري)",
+    saveOp:"حفظ العملية",handoverBtn:"للمسائي ⏳",completeReady:"إكمال (صورة جاهز)",saved:"تم الحفظ بنجاح",
+    handedOver:"تم الترحيل للشفت المسائي ⏳",handoverDone:"تم إكمال العملية ✅",
+    navClean:"النظافة",navHandover:"التسليم",navReqs:"الصيانة",navTeam:"الفريق",
+    handoverTitle:"التسليم المسائي",pendingHandoversTitle:"عمليات مرحّلة للشفت المسائي ⏳",
+    noPendingHandovers:"لا توجد عمليات مرحلة حالياً",
+    remainTitle:"الطوابق المتبقية للشفت المسائي",noRemain:"لا يوجد طوابق متبقية — كل الطوابق مكتملة اليوم ✅",
+    handoverNoteTitle:"إضافة ملاحظة تسليم",handoverPlaceholder:"اكتب ملاحظات التسليم المسائي...",saveHandover:"حفظ ملاحظة التسليم",
+    todayOpsTitle:"سجل عمليات اليوم",noOps:"لا توجد عمليات مسجلة اليوم",
+    reqsTitle:"الصيانة",newReqTitle:"إنشاء طلب صيانة",reqFloor:"الطابق",reqProblem:"وصف المشكلة",reqProblemPh:"اكتب تفاصيل المشكلة...",reqPhoto:"صورة المشكلة (اختياري)",sendReq:"إرسال طلب الصيانة",
+    reqOpen:"جديد",reqProg:"قيد المعالجة",reqDone:"تم الإصلاح",startFix:"بدء المعالجة",finishFix:"تم الإصلاح",
+    teamTitle:"الفريق",addStaff:"إضافة موظف / مدير",settingsTitle:"إعدادات الموقع",floorsLbl:"الطوابق (كل سطر طابق)",opsMgrLbl:"مدير العمليات",saveSettings:"حفظ الإعدادات",
+    cleanupInfo:"الحذف الأسبوعي التلقائي: كل جمعة 03:00 فجراً بتوقيت الأردن (يحذف الصور والعمليات والطلبات ويحتفظ بحسابات الموظفين).",
+    myPinTitle:"تغيير رقم PIN الخاص بي",oldPin:"رقم PIN الحالي",newPin:"رقم PIN الجديد",updatePin:"تحديث رقم PIN",
+    addStaffTitle:"إضافة حساب جديد",editStaffTitle:"تعديل الحساب",nameLbl:"الاسم",pinLbl:"رقم PIN",pinOpt:"رقم PIN (اتركه فارغاً للإبقاء على الحالي)",roleLbl:"الدور",floorsLbl2:"الطوابق المسؤولة",activeLbl:"الحساب مفعّل",superLbl:"مسؤول رئيسي (Site Admin)",
+    save:"حفظ",cancel:"إلغاء",edit:"تعديل",disable:"تعطيل",enable:"تفعيل",active:"مفعّل",disabled:"معطل",
+    confirmDel:"حذف هذه العملية؟",noPerm:"غير مصرح",error:"حدث خطأ",delete:"حذف",
+    loginErr:"رقم PIN غير صحيح",selectName:"اختر اسم الموظف",pinRequired:"أدخل رقم PIN",
+    staffNameRequired:"أدخل اسم الموظف",pinLen:"رقم PIN يجب أن يكون 4 خانات على الأقل",
+    settingsSaved:"تم حفظ الإعدادات",pinUpdated:"تم تحديث رقم PIN",handoverSaved:"تم حفظ ملاحظة التسليم",
+    reqSent:"تم إرسال طلب الصيانة",statusUpdated:"تم تحديث الحالة",noStaff:"لا يوجد موظفين",noReqs:"لا توجد طلبات صيانة",
+    none:"بدون",floorsEmpty:"أضف طابق واحد على الأقل",
+    needBeforeAfter:"أضف صورة قبل وصورة جاهز",needBeforeOnly:"أضف صورة الحالة الحالية للترحيل"
+  },
+  en: {
+    loginTitle:"Operations System", loginSub:"Sign in to manage today's operations", chooseName:"Select your name", pinPlaceholder:"PIN code", loginBtn:"Login",
+    roles:{site_admin:"Site Admin",ops_manager:"Operations Manager",cleaner:"Cleaning Staff",maintenance:"Maintenance Tech",evening:"Evening Staff",staff:"Staff"},
+    cleanTitle:"Today's Operations",manageTeam:"Manage Team",statDone:"Cleaned",statRemain:"Remaining",
+    needClean:"Needs Cleaning",doneClean:"Cleaned Today",pendingEvening:"Handed to Evening",
+    kindGeneral:"General",kindRest:"Restrooms",kindOffices:"Offices",kindBins:"Bins",kindStairs:"Stairs & Elevator",
+    beforeImg:"Before Photo",afterImg:"Ready Photo",notePlaceholder:"Note (optional)",
+    saveOp:"Save Operation",handoverBtn:"For Evening ⏳",completeReady:"Complete (Ready Photo)",saved:"Saved successfully",
+    handedOver:"Handed over to evening shift ⏳",handoverDone:"Operation completed ✅",
+    navClean:"Cleaning",navHandover:"Handover",navReqs:"Maintenance",navTeam:"Team",
+    handoverTitle:"Evening Handover",pendingHandoversTitle:"Pending Evening Handovers ⏳",
+    noPendingHandovers:"No pending handovers",
+    remainTitle:"Remaining Floors for Evening Shift",noRemain:"No remaining floors — all done today ✅",
+    handoverNoteTitle:"Add Handover Note",handoverPlaceholder:"Write evening handover notes...",saveHandover:"Save Handover Note",
+    todayOpsTitle:"Today's Operations Log",noOps:"No operations recorded today",
+    reqsTitle:"Maintenance",newReqTitle:"Create Maintenance Request",reqFloor:"Floor",reqProblem:"Problem Description",reqProblemPh:"Describe the issue...",reqPhoto:"Problem Photo (optional)",sendReq:"Send Request",
+    reqOpen:"Open",reqProg:"In Progress",reqDone:"Fixed",startFix:"Start Fix",finishFix:"Mark Fixed",
+    teamTitle:"Team",addStaff:"Add Staff / Manager",settingsTitle:"Site Settings",floorsLbl:"Floors (one per line)",opsMgrLbl:"Operations Manager",saveSettings:"Save Settings",
+    cleanupInfo:"Automatic weekly cleanup: Every Friday 03:00 AM Jordan time (deletes photos, records & requests; keeps staff accounts).",
+    myPinTitle:"Change My PIN",oldPin:"Current PIN",newPin:"New PIN",updatePin:"Update PIN",
+    addStaffTitle:"Add New Account",editStaffTitle:"Edit Account",nameLbl:"Name",pinLbl:"PIN",pinOpt:"PIN (leave empty to keep current)",roleLbl:"Role",floorsLbl2:"Assigned Floors",activeLbl:"Account Active",superLbl:"Super Admin",
+    save:"Save",cancel:"Cancel",edit:"Edit",disable:"Disable",enable:"Enable",active:"Active",disabled:"Disabled",
+    confirmDel:"Delete this operation?",noPerm:"Not authorized",error:"Error",delete:"Delete",
+    loginErr:"Incorrect PIN",selectName:"Select staff member",pinRequired:"Enter PIN",
+    staffNameRequired:"Enter staff name",pinLen:"PIN must be at least 4 digits",
+    settingsSaved:"Settings saved",pinUpdated:"PIN updated",handoverSaved:"Handover note saved",
+    reqSent:"Maintenance request sent",statusUpdated:"Status updated",noStaff:"No staff",noReqs:"No maintenance requests",
+    none:"None",floorsEmpty:"Add at least one floor",
+    needBeforeAfter:"Add before & ready photos",needBeforeOnly:"Add current state photo for handover"
+  }
+};
+
+let lang = localStorage.getItem('efs_lang') || 'ar';
+let token = localStorage.getItem('efs_token') || '';
+let state = { me:null, records:[], reqs:[], staffList:[], settings:{floors:[]}, activeTab:'clean', expanded:{}, drafts:{}, reqPhotoUrl:null, photoTarget:null };
+const $ = id => document.getElementById(id);
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.ar[k] || k;
+const roleName = r => (t('roles')[r] || t('roles').staff || r);
+const esc = s => (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg, type='') { const el=$('toast'); el.textContent=msg; el.className='toast show '+type; clearTimeout(el._tm); el._tm=setTimeout(()=>el.className='toast '+type,2600); }
+
+function applyLang() {
+  try {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const setTxt = (id, key) => { const el=$(id); if (el) el.textContent = t(key); };
+    setTxt('langBtn', ''); if ($('langBtn')) $('langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
+    setTxt('loginTitle','loginTitle');
+    setTxt('loginSubtitle','loginSub');
+    if ($('pinInput')) $('pinInput').placeholder = t('pinPlaceholder');
+    const btn = $('loginBtn');
+    if (btn) { const sp = btn.querySelector('span'); if (sp) sp.textContent = t('loginBtn'); }
+    const sel = $('staffSelect'); if (sel && sel.options[0]) sel.options[0].textContent = t('chooseName');
+    if ($('rolePill')) $('rolePill').textContent = state.me ? (state.me.is_super_admin ? roleName('site_admin') : roleName(state.me.role)) : roleName('site_admin');
+    setTxt('cleanTitle','cleanTitle'); setTxt('manageTeamLbl','manageTeam'); setTxt('statDoneLbl','statDone'); setTxt('statRemainLbl','statRemain');
+    setTxt('handoverTitle','handoverTitle'); setTxt('pendingHandoversTitle','pendingHandoversTitle'); setTxt('handoverRemainTitle','remainTitle');
+    setTxt('handoverNoteTitle','handoverNoteTitle'); if ($('handoverNoteInput')) $('handoverNoteInput').placeholder = t('handoverPlaceholder');
+    setTxt('saveHandoverBtn','saveHandover'); setTxt('todayOpsTitle','todayOpsTitle'); setTxt('reqsTitle','reqsTitle'); setTxt('newReqTitle','newReqTitle');
+    setTxt('lblReqFloor','reqFloor'); setTxt('lblReqProblem','reqProblem'); if ($('reqProblem')) $('reqProblem').placeholder = t('reqProblemPh');
+    setTxt('lblReqPhoto','reqPhoto'); setTxt('createReqBtn','sendReq'); setTxt('teamTitle','teamTitle'); setTxt('addStaffLbl','addStaff');
+    setTxt('settingsTitle','settingsTitle'); setTxt('lblFloors','floorsLbl'); setTxt('lblOpsMgr','opsMgrLbl'); setTxt('saveSettingsBtn','saveSettings');
+    setTxt('cleanupInfo','cleanupInfo'); setTxt('myPinTitle','myPinTitle'); setTxt('lblOldPin','oldPin'); setTxt('lblNewPin','newPin'); setTxt('changePinBtn','updatePin');
+    setTxt('navClean','navClean'); setTxt('navHandover','navHandover'); setTxt('navReqs','navReqs'); setTxt('navTeam','navTeam');
+    renderAll();
+  } catch(e) { console.error(e); }
+}
+
+async function loadStaffList() {
+  const sel = $('staffSelect'); if (!sel) return;
+  sel.innerHTML = `<option value="">${t('chooseName')}</option>`;
+  const { data, error } = await rpcCall('efs_get_staff_list', {});
+  if (error) console.error('staff list error:', error);
+  if (Array.isArray(data)) {
+    data.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s.id; o.textContent = s.name;
+      sel.appendChild(o);
+    });
+  }
+}
+
+async function login() {
+  const id = $('staffSelect').value, pin = $('pinInput').value.trim(), errEl = $('loginErr');
+  errEl.classList.add('hidden');
+  if (!id) { errEl.textContent=t('selectName'); errEl.classList.remove('hidden'); return; }
+  if (!pin) { errEl.textContent=t('pinRequired'); errEl.classList.remove('hidden'); return; }
+  $('loginBtn').disabled = true;
+  const { data, error } = await rpcCall('efs_login', { p_staff_id: Number(id), p_pin: pin });
+  $('loginBtn').disabled = false;
+  if (error || !data || !data.ok) { errEl.textContent=(data && data.error) || t('loginErr'); errEl.classList.remove('hidden'); return; }
+  token = data.token; state.me = data.staff;
+  localStorage.setItem('efs_token', token);
+  $('pinInput').value = '';
+  await enterApp();
+}
+
+async function adminLogin() {
+  const pin = $('adminPinInput').value.trim(), errEl = $('loginErr');
+  errEl.classList.add('hidden');
+  if (!pin) { errEl.textContent=t('pinRequired'); errEl.classList.remove('hidden'); return; }
+  $('adminLoginBtn').disabled = true;
+  const { data, error } = await rpcCall('efs_login_admin', { p_pin: pin });
+  $('adminLoginBtn').disabled = false;
+  if (error || !data || !data.ok) { errEl.textContent=(data && data.error) || t('loginErr'); errEl.classList.remove('hidden'); return; }
+  token = data.token; state.me = data.staff;
+  localStorage.setItem('efs_token', token);
+  $('adminPinInput').value = '';
+  await enterApp();
+}
+
+async function enterApp() {
+  const { data, error } = await rpcCall('efs_get_dashboard', { p_token: token });
+  if (error || !data || !data.ok) { logout(); return; }
+  state.records = data.records || [];
+  state.reqs = data.reqs || [];
+  state.staffList = data.staff_list || [];
+  state.settings = data.settings || {floors:[]};
+  if (!Array.isArray(state.settings.floors)) {
+    try { state.settings.floors = JSON.parse(state.settings.floors || '[]'); } catch { state.settings.floors = []; }
+  }
+  $('loginScreen').classList.add('hidden');
+  $('appScreen').classList.remove('hidden');
+  applyLang();
+  renderAll();
+}
+
+function logout() {
+  token=''; state.me=null; localStorage.removeItem('efs_token');
+  $('appScreen').classList.add('hidden'); $('loginScreen').classList.remove('hidden');
+  $('adminLoginBox').classList.add('hidden'); $('staffLoginBox').classList.remove('hidden');
+  loadStaffList();
+}
+
+const isAdmin = () => !!(state.me && (state.me.is_super_admin || state.me.role === 'site_admin'));
+const isOps = () => !!(state.me && state.me.role === 'ops_manager');
+const canManage = () => isAdmin() || isOps();
+
+function myFloors() {
+  const all = state.settings.floors || [];
+  if (isAdmin() || isOps()) return all;
+  const assigned = (state.me && state.me.floors) ? state.me.floors : [];
+  if (!assigned.length) return all;
+  return all.filter(f => assigned.includes(f));
+}
+
+function getDraft(floor) {
+  if (!state.drafts[floor]) state.drafts[floor] = { kind:t('kindGeneral'), before:'', after:'', note:'' };
+  return state.drafts[floor];
+}
+
+const isPendingEvening = r => r && (r.slot === 'handover' || r.status === 'pending_evening');
+const isDoneRecord = r => r && !isPendingEvening(r) && r.kind !== 'تسليم' && r.kind !== 'Handover' && r.slot !== 'handover_note';
+
+function renderAll() {
+  if (!state.me) return;
+  renderClean(); renderHandover(); renderReqs(); renderTeam();
+  if ($('addStaffBtn')) $('addStaffBtn').style.display = isAdmin() ? 'flex' : 'none';
+  if ($('settingsCard')) $('settingsCard').style.display = isAdmin() ? 'block' : 'none';
+}
+
+function renderClean() {
+  const floors = myFloors();
+  const doneFloors = new Set(state.records.filter(isDoneRecord).map(r => r.floor));
+  const doneCount = floors.filter(f => doneFloors.has(f)).length;
+  $('statDone').textContent = doneCount;
+  $('statRemain').textContent = Math.max(0, floors.length - doneCount);
+
+  const cont = $('floorsContainer');
+  if (!floors.length) { cont.innerHTML = `<div class="empty">${t('floorsEmpty')}</div>`; return; }
+  cont.innerHTML = '';
+
+  floors.forEach(floor => {
+    const d = getDraft(floor);
+    const doneRecs = state.records.filter(r => r.floor === floor && isDoneRecord(r));
+    const pendingRecs = state.records.filter(r => r.floor === floor && isPendingEvening(r));
+    const completed = doneRecs.length > 0;
+    const pending = !completed && pendingRecs.length > 0;
+    const expanded = state.expanded[floor] !== false;
+    const kinds = [t('kindGeneral'), t('kindRest'), t('kindOffices'), t('kindBins'), t('kindStairs')];
+
+    const card = document.createElement('div');
+    card.className = 'floor-card';
+    card.innerHTML = `
+      <div class="floor-head">
+        <div class="floor-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
+          <span>${esc(floor)}</span>
+        </div>
+        <button class="chev-btn ${expanded?'open':''}" data-chev="${esc(floor)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <div>${completed ? `<span class="badge-done">✓ ${t('doneClean')} (${doneRecs.length})</span>` : pending ? `<span class="badge-prog">⏳ ${t('pendingEvening')}</span>` : `<span class="badge-need">! ${t('needClean')}</span>`}</div>
+      ${expanded ? `<div class="floor-body">
+        <div class="pill-row">${kinds.map(k=>`<button class="pill ${d.kind===k?'active':''}" data-kind="${esc(floor)}" data-val="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+        <div class="photo-grid">
+          <div class="photo-box before ${d.before?'has-img':''}" data-photo="${esc(floor)}" data-which="before">
+            ${d.before?`<img src="${esc(d.before)}">`:''}
+            <div class="lbl-tag"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg><span>${t('beforeImg')}</span></div>
+          </div>
+          <div class="photo-box after ${d.after?'has-img':''}" data-photo="${esc(floor)}" data-which="after">
+            ${d.after?`<img src="${esc(d.after)}">`:''}
+            <div class="lbl-tag"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg><span>${t('afterImg')}</span></div>
+          </div>
+        </div>
+        <input class="note-input" data-note="${esc(floor)}" placeholder="${t('notePlaceholder')}" value="${esc(d.note)}">
+        <div class="action-row">
+          <button class="btn-lime" data-save="${esc(floor)}">${t('saveOp')}</button>
+          <button class="btn-navy" data-handover="${esc(floor)}">${t('handoverBtn')}</button>
+        </div>
+        ${doneRecs.length || pendingRecs.length ? `<div class="today-rec">
+          ${pendingRecs.map(r=>`
+            <div class="rec-row" style="background:#FFF9E6;padding:8px;border-radius:10px;margin-bottom:6px">
+              <div><b>⏳ ${esc(r.floor)} — ${esc(r.kind)}</b><div style="color:#8A5E00">${esc(r.staff_name||'')} ${r.note?'· '+esc(r.note):''}</div><button class="small-btn lime" style="margin-top:6px" data-complete="${esc(r.id)}">${t('completeReady')}</button></div>
+              <div class="rec-thumbs">${r.before_img?`<img src="${esc(r.before_img)}">`:''}</div>
+            </div>`).join('')}
+          ${doneRecs.map(r=>`
+            <div class="rec-row">
+              <div><b>${esc(r.kind)}</b> · ${esc(r.staff_name||'')}${r.note?`<div style="color:#6B7A90">${esc(r.note)}</div>`:''}</div>
+              <div class="rec-thumbs">${r.before_img && r.before_img!=='handover'?`<img src="${esc(r.before_img)}">`:''}${r.after_img && r.after_img!=='handover'?`<img src="${esc(r.after_img)}">`:''}${(canManage() || (state.me && r.staff_id===state.me.id))?`<button class="del-btn" data-delrec="${esc(r.id)}">${t('delete')}</button>`:''}</div>
+            </div>`).join('')}
+        </div>` : ''}
+      </div>` : ''}
+    `;
+    cont.appendChild(card);
+  });
+
+  cont.querySelectorAll('[data-chev]').forEach(b=>b.onclick=()=>{ const f=b.dataset.chev; state.expanded[f]=state.expanded[f]===false?true:false; renderClean(); });
+  cont.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ getDraft(b.dataset.kind).kind=b.dataset.val; renderClean(); });
+  cont.querySelectorAll('[data-note]').forEach(inp=>inp.oninput=()=>{ getDraft(inp.dataset.note).note=inp.value; });
+  cont.querySelectorAll('[data-photo]').forEach(box=>box.onclick=()=>pickPhoto({mode:'floor_'+box.dataset.which, floor:box.dataset.photo}));
+  cont.querySelectorAll('[data-save]').forEach(btn=>btn.onclick=()=>saveRecord(btn.dataset.save));
+  cont.querySelectorAll('[data-handover]').forEach(btn=>btn.onclick=()=>handoverRecord(btn.dataset.handover));
+  cont.querySelectorAll('[data-complete]').forEach(btn=>btn.onclick=()=>pickPhoto({mode:'complete_handover', recordId:btn.dataset.complete}));
+  cont.querySelectorAll('[data-delrec]').forEach(btn=>btn.onclick=()=>deleteRecord(btn.dataset.delrec));
+}
+
+const fileInput = document.createElement('input');
+fileInput.type='file'; fileInput.accept='image/*'; fileInput.style.display='none';
+document.body.appendChild(fileInput);
+function pickPhoto(target) { state.photoTarget=target; fileInput.value=''; fileInput.click(); }
+
+fileInput.onchange = async () => {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file || !state.photoTarget) return;
+  const target = state.photoTarget;
+  toast(lang==='ar'?'جاري رفع الصورة...':'Uploading...');
+  try {
+    const url = await uploadPhoto(file, 'records');
+    if (target.mode === 'floor_before') { getDraft(target.floor).before = url; renderClean(); }
+    else if (target.mode === 'floor_after') { getDraft(target.floor).after = url; renderClean(); }
+    else if (target.mode === 'complete_handover') {
+      const { data:res, error:rerr } = await rpcCall('efs_complete_handover', { p_token:token, p_record_id:target.recordId, p_after:url });
+      if (rerr || !res || !res.ok) { toast((res && res.error) || t('error'),'err'); return; }
+      toast(t('handoverDone'),'ok'); await enterApp(); return;
+    }
+    toast(lang==='ar'?'تم رفع الصورة':'Photo uploaded','ok');
+  } catch(e) { toast((e && e.message) || t('error'),'err'); }
+};
+
+async function saveRecord(floor) {
+  const d = getDraft(floor);
+  if (!d.before || !d.after) { toast(t('needBeforeAfter'),'err'); return; }
+  const { data, error } = await rpcCall('efs_save_record', { p_token:token, p_floor:floor, p_kind:d.kind, p_slot:'done', p_before:d.before, p_after:d.after, p_note:d.note });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  state.drafts[floor] = { kind:t('kindGeneral'), before:'', after:'', note:'' };
+  toast(t('saved'),'ok'); await enterApp();
+}
+
+async function handoverRecord(floor) {
+  const d = getDraft(floor);
+  if (!d.before) { toast(t('needBeforeOnly'),'err'); return; }
+  const { data, error } = await rpcCall('efs_handover_record', { p_token:token, p_floor:floor, p_kind:d.kind, p_before:d.before, p_note:d.note });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  state.drafts[floor] = { kind:t('kindGeneral'), before:'', after:'', note:'' };
+  toast(t('handedOver'),'ok'); await enterApp();
+}
+
+async function deleteRecord(id) {
+  if (!confirm(t('confirmDel'))) return;
+  const { data, error } = await rpcCall('efs_delete_record', { p_token:token, p_id:id });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  toast(t('saved'),'ok'); await enterApp();
+}
+
+function renderHandover() {
+  const floors = myFloors();
+  const doneFloors = new Set(state.records.filter(isDoneRecord).map(r=>r.floor));
+  const remain = floors.filter(f=>!doneFloors.has(f));
+  $('handoverRemainList').innerHTML = remain.length ? remain.map(f=>`<span class="chip" style="background:#FDE8E8;color:#D93025;font-weight:800;padding:6px 12px">${esc(f)}</span>`).join(' ') : `<div class="empty">${t('noRemain')}</div>`;
+
+  const pendings = state.records.filter(isPendingEvening);
+  $('pendingHandoversList').innerHTML = pendings.length ? pendings.map(r=>`
+    <div class="handover-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:15px;color:var(--navy)">${esc(r.floor)} — ${esc(r.kind)}</b><span class="badge-prog" style="margin:0">⏳</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${esc(r.staff_name||'')} ${r.note?'· '+esc(r.note):''}</div>
+      ${r.before_img?`<img src="${esc(r.before_img)}" style="width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px">`:''}
+      <button class="btn-lime" style="height:44px;font-size:14px" data-complete="${esc(r.id)}">${t('completeReady')}</button>
+    </div>`).join('') : `<div class="empty">${t('noPendingHandovers')}</div>`;
+
+  $('pendingHandoversList').querySelectorAll('[data-complete]').forEach(btn=>{ btn.onclick = () => pickPhoto({mode:'complete_handover', recordId:btn.dataset.complete}); });
+
+  const ops = state.records.filter(r => !isPendingEvening(r) && r.kind !== 'تسليم' && r.kind !== 'Handover');
+  $('todayOpsList').innerHTML = ops.length ? ops.map(r=>`
+    <div class="rec-row"><div><b>${esc(r.floor)}</b> — ${esc(r.kind)}<br><span style="color:#6B7A90">${esc(r.staff_name||'')} ${r.note?'· '+esc(r.note):''}</span></div><div class="rec-thumbs">${r.before_img && r.before_img!=='handover'?`<img src="${esc(r.before_img)}">`:''}${r.after_img && r.after_img!=='handover'?`<img src="${esc(r.after_img)}">`:''}</div></div>`).join('') : `<div class="empty">${t('noOps')}</div>`;
+}
+
+$('saveHandoverBtn').onclick = async () => {
+  const note = $('handoverNoteInput').value.trim();
+  if (!note) { toast(t('handoverPlaceholder'),'err'); return; }
+  const floor = myFloors()[0] || 'عام';
+  const { data, error } = await rpcCall('efs_save_record', { p_token:token, p_floor:floor, p_kind:lang==='ar'?'تسليم':'Handover', p_slot:'handover_note', p_before:'handover', p_after:'handover', p_note:note });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  $('handoverNoteInput').value=''; toast(t('handoverSaved'),'ok'); await enterApp();
+};
+
+function renderReqs() {
+  const sel = $('reqFloor'), floors = state.settings.floors || [], cur = sel.value;
+  sel.innerHTML = floors.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('');
+  if (cur && floors.includes(cur)) sel.value = cur;
+  const cont = $('reqsList');
+  cont.innerHTML = state.reqs.length ? state.reqs.map(q => {
+    const badge = q.status==='done' ? `<span class="badge-fixed">${t('reqDone')}</span>` : q.status==='in_progress' ? `<span class="badge-prog2">${t('reqProg')}</span>` : `<span class="badge-open">${t('reqOpen')}</span>`;
+    return `<div class="req-card"><div class="req-top"><b style="color:var(--navy);font-size:15px">${esc(q.floor)}</b>${badge}</div><div style="font-size:13.5px;font-weight:700;color:#283D59;margin-bottom:7px">${esc(q.problem)}</div><div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${esc(q.staff_name||'')} · ${(q.created_at||'').slice(0,10)}</div>${q.image_url?`<img src="${esc(q.image_url)}" style="width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px">`:''}<div style="display:flex;gap:7px">${q.status==='open'?`<button class="small-btn" data-req="${esc(q.id)}" data-st="in_progress">${t('startFix')}</button>`:''}${q.status!=='done'?`<button class="small-btn lime" data-req="${esc(q.id)}" data-st="done">${t('finishFix')}</button>`:''}</div></div>`;
+  }).join('') : `<div class="empty">${t('noReqs')}</div>`;
+  cont.querySelectorAll('[data-req]').forEach(b=>b.onclick=async()=>{
+    const { data, error } = await rpcCall('efs_update_req', { p_token:token, p_id:b.dataset.req, p_status:b.dataset.st });
+    if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+    toast(t('statusUpdated'),'ok'); await enterApp();
+  });
+}
+
+$('reqPhoto').onchange = async () => {
+  const file = $('reqPhoto').files && $('reqPhoto').files[0];
+  if (!file) { state.reqPhotoUrl=null; return; }
+  toast(lang==='ar'?'جاري رفع الصورة...':'Uploading...');
+  try { state.reqPhotoUrl = await uploadPhoto(file, 'reqs'); toast(lang==='ar'?'تم رفع الصورة':'Photo uploaded','ok'); }
+  catch(e) { toast((e && e.message) || t('error'),'err'); }
+};
+
+$('createReqBtn').onclick = async () => {
+  const floor = $('reqFloor').value, problem = $('reqProblem').value.trim();
+  if (!floor || !problem) { toast(lang==='ar'?'اختر الطابق واكتب المشكلة':'Select floor and describe issue','err'); return; }
+  const { data, error } = await rpcCall('efs_create_req', { p_token:token, p_floor:floor, p_problem:problem, p_image:state.reqPhotoUrl });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  $('reqProblem').value=''; $('reqPhoto').value=''; state.reqPhotoUrl=null;
+  toast(t('reqSent'),'ok'); await enterApp();
+};
+
+function renderTeam() {
+  const cont = $('teamList');
+  if (!state.staffList.length) { cont.innerHTML = `<div class="empty">${t('noStaff')}</div>`; return; }
+  cont.innerHTML = `<div class="panel-card">` + state.staffList.map(s=>`
+    <div class="staff-row">
+      <div class="staff-info"><b>${esc(s.name)} ${!s.is_active?`<span style="color:#D93025">(${t('disabled')})</span>`:''}</b><span>${roleName(s.role)}</span><div class="chips">${(s.floors||[]).map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</div></div>
+      ${isAdmin() && s.id !== state.me.id ? `<div style="display:flex;flex-direction:column;gap:5px"><button class="small-btn lime" data-editstaff="${s.id}">${t('edit')}</button><button class="small-btn ${s.is_active?'red':''}" data-togglestaff="${s.id}" data-active="${s.is_active}">${s.is_active?t('disable'):t('enable')}</button></div>` : ''}
+    </div>`).join('') + `</div>`;
+  cont.querySelectorAll('[data-editstaff]').forEach(b=>b.onclick=()=>openStaffModal(state.staffList.find(x=>x.id==b.dataset.editstaff)));
+  cont.querySelectorAll('[data-togglestaff]').forEach(b=>b.onclick=async()=>{
+    const s = state.staffList.find(x=>x.id==b.dataset.togglestaff);
+    const { data, error } = await rpcCall('efs_admin_staff', { p_token:token, p_action:'update', p_id:s.id, p_name:s.name, p_role:s.role, p_floors:s.floors||[], p_active:!(b.dataset.active==='true'), p_is_super_admin:s.is_super_admin });
+    if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+    toast(t('saved'),'ok'); await enterApp();
+  });
+  if (isAdmin()) {
+    $('floorsInput').value = (state.settings.floors || []).join('\n');
+    const opsSel = $('opsMgrSelect');
+    opsSel.innerHTML = `<option value="">${t('none')}</option>` + state.staffList.filter(s=>s.id!==state.me.id).map(s=>`<option value="${s.id}">${esc(s.name)} (${roleName(s.role)})</option>`).join('');
+    if (state.settings.ops_manager_id) opsSel.value = state.settings.ops_manager_id;
+  }
+}
+
+$('addStaffBtn').onclick = () => openStaffModal(null);
+$('manageTeamBtn').onclick = () => switchTab('team');
+
+function openStaffModal(staff) {
+  const isEdit = !!staff;
+  const floors = state.settings.floors || [];
+  const selectedFloors = new Set((staff && staff.floors) || []);
+  const roleOpts = ['cleaner','evening','maintenance','staff','ops_manager','site_admin'];
+  const mb = $('modalBack'), box = $('modalBox');
+  box.innerHTML = `
+    <h2>${isEdit ? t('editStaffTitle') : t('addStaffTitle')}</h2>
+    <div class="form-row"><label>${t('nameLbl')}</label><input id="mName" value="${esc(staff?staff.name:'')}"></div>
+    <div class="form-row"><label>${isEdit ? t('pinOpt') : t('pinLbl')}</label><input id="mPin" type="password" inputmode="numeric"></div>
+    <div class="form-row"><label>${t('roleLbl')}</label><select id="mRole">${roleOpts.map(r=>`<option value="${r}" ${staff&&staff.role===r?'selected':''}>${roleName(r)}</option>`).join('')}</select></div>
+    <div class="form-row"><label>${t('floorsLbl2')}</label><div class="chips" id="mFloors">${floors.map(f=>`<span class="chip ${selectedFloors.has(f)?'sel':''}" data-f="${esc(f)}">${esc(f)}</span>`).join('')}</div></div>
+    ${isEdit ? `<div class="form-row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mActive" ${staff.is_active?'checked':''} style="width:auto"> ${t('activeLbl')}</label></div>` : ''}
+    <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mSuper" ${staff&&staff.is_super_admin?'checked':''} style="width:auto"> ${t('superLbl')}</label></div>
+    <div style="display:flex;gap:10px;margin-top:10px"><button class="btn-lime" style="height:48px;font-size:15px" id="mSave">${t('save')}</button><button class="small-btn" style="height:48px;padding:0 18px;background:#EEF2F7;color:var(--navy)" id="mCancel">${t('cancel')}</button></div>
+  `;
+  mb.classList.remove('hidden');
+  box.querySelectorAll('#mFloors .chip').forEach(c=>c.onclick=()=>c.classList.toggle('sel'));
+  $('mCancel').onclick = () => mb.classList.add('hidden');
+  $('mSave').onclick = async () => {
+    const name = $('mName').value.trim(), pin = $('mPin').value.trim(), role = $('mRole').value;
+    const floorsSel = Array.from(box.querySelectorAll('#mFloors .chip.sel')).map(c=>c.dataset.f);
+    const active = isEdit ? $('mActive').checked : true, sup = $('mSuper').checked;
+    if (!name) { toast(t('staffNameRequired'),'err'); return; }
+    if (!isEdit && pin.length < 4) { toast(t('pinLen'),'err'); return; }
+    const payload = { p_token:token, p_action:isEdit?'update':'add', p_id:isEdit?staff.id:null, p_name:name, p_pin:pin||null, p_role:role, p_floors:floorsSel, p_active:active, p_is_super_admin:sup };
+    const { data, error } = await rpcCall('efs_admin_staff', payload);
+    if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+    mb.classList.add('hidden'); toast(t('saved'),'ok'); await enterApp();
+  };
+}
+
+$('saveSettingsBtn').onclick = async () => {
+  const floors = $('floorsInput').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if (!floors.length) { toast(t('floorsEmpty'),'err'); return; }
+  const opsId = $('opsMgrSelect').value ? Number($('opsMgrSelect').value) : null;
+  const { data, error } = await rpcCall('efs_update_settings', { p_token:token, p_floors:floors, p_ops_manager_id:opsId });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  toast(t('settingsSaved'),'ok'); await enterApp();
+};
+
+$('changePinBtn').onclick = async () => {
+  const oldPin = $('oldPinInput').value.trim(), newPin = $('newPinInput').value.trim();
+  if (!oldPin || newPin.length < 4) { toast(t('pinLen'),'err'); return; }
+  const { data, error } = await rpcCall('efs_change_my_pin', { p_token:token, p_old_pin:oldPin, p_new_pin:newPin });
+  if (error || !data || !data.ok) { toast((data && data.error) || t('error'),'err'); return; }
+  $('oldPinInput').value=''; $('newPinInput').value='';
+  toast(t('pinUpdated'),'ok');
+};
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  ['clean','handover','reqs','team'].forEach(x=>$('tab-'+x).classList.toggle('hidden', x!==tab));
+  renderAll();
+}
+
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('loginBtn').onclick = login;
+$('adminLoginBtn').onclick = adminLogin;
+$('pinInput').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
+$('adminPinInput').addEventListener('keydown', e=>{ if(e.key==='Enter') adminLogin(); });
+$('backStaffBtn').onclick = () => { $('adminLoginBox').classList.add('hidden'); $('staffLoginBox').classList.remove('hidden'); };
+$('langBtn').onclick = () => { lang = lang==='ar'?'en':'ar'; localStorage.setItem('efs_lang', lang); applyLang(); };
+$('logoutBtn').onclick = logout;
+
+// الدخول السري: 5 ضغطات على الشعار
+let logoTaps = 0, logoTimer = null;
+function openAdminBox() {
+  logoTaps = 0; clearTimeout(logoTimer);
+  $('staffLoginBox').classList.add('hidden');
+  $('adminLoginBox').classList.remove('hidden');
+  $('adminPinInput').focus();
+}
+$('logoTrigger').addEventListener('click', (e) => {
+  e.preventDefault(); e.stopPropagation();
+  logoTaps++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => { logoTaps = 0; }, 4000);
+  if (logoTaps >= 5) openAdminBox();
+});
+$('logoTrigger').addEventListener('touchend', (e) => {
+  e.preventDefault(); e.stopPropagation();
+  logoTaps++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => { logoTaps = 0; }, 4000);
+  if (logoTaps >= 5) openAdminBox();
+});
+
+(async function init(){
+  applyLang();
+  await loadStaffList();
+  if (token) {
+    const { data } = await rpcCall('efs_me', { p_token:token });
+    if (data && data.ok) { state.me = data.staff; await enterApp(); }
+    else { localStorage.removeItem('efs_token'); token=''; }
+  }
+})();
+</script>
+</body>
+</html>
