@@ -404,7 +404,6 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 const SUPABASE_URL = "https://sgbucofultslhjtejhmt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_3wtMHCDWwTKpg_DP-zDTyA_vdXKMKGN";
 
-// ===== قائمة الأسماء الاحتياطية (تظهر فوراً حتى لو فشل الاتصال من سطح المكتب) =====
 const FALLBACK_STAFF = [
   { id: 1, name: 'شهد', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
   { id: 2, name: 'فتحي', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
@@ -454,8 +453,7 @@ async function loadStaffDirect() {
   try {
     const rows = await rest('staff?select=id,name,role,is_active,is_super_admin,floors,pin&order=id.asc');
     if (Array.isArray(rows) && rows.length) return rows;
-  } catch(e) { console.warn('فشل الاتصال - استخدام الأسماء الاحتياطية', e); }
-  // Fallback: إذا فشل الاتصال (مثل فتح الملف محلياً file://)
+  } catch(e) { console.warn('Fallback used'); }
   return [...FALLBACK_STAFF, FALLBACK_ADMIN];
 }
 
@@ -483,7 +481,6 @@ async function login() {
   if (!pin) { errEl.textContent='أدخل رقم PIN'; errEl.classList.remove('hidden'); return; }
   $('loginBtn').disabled = true;
   try {
-    // البحث في القائمة المحملة (سواء من Supabase أو fallback)
     let st = state.staffList.find(s => String(s.id) === String(id));
     if (!st) {
       const rows = await rest(`staff?id=eq.${id}&select=*`);
@@ -512,10 +509,7 @@ async function adminLogin() {
       const rows = await rest('staff?is_super_admin=eq.true&select=*');
       st = (rows||[]).find(s => String(s.pin||'').trim() === pin);
     } catch(e) {}
-    if (!st) {
-      // fallback admin
-      if (String(FALLBACK_ADMIN.pin) === pin) st = FALLBACK_ADMIN;
-    }
+    if (!st && String(FALLBACK_ADMIN.pin) === pin) st = FALLBACK_ADMIN;
     if (!st) { errEl.textContent='PIN غير صحيح'; errEl.classList.remove('hidden'); $('adminLoginBtn').disabled=false; return; }
     state.me = st;
     localStorage.setItem('efs_me_id', st.id);
@@ -1051,4 +1045,5 @@ function openStaffModal(staff) {
     <div class="form-row"><label>الدور</label><select id="mRole">${roleOpts.map(r => `<option value="${r}" ${staff&&staff.role===r?'selected':''}>${roleName(r)}</option>`).join('')}</select></div>
     <div class="form-row"><label>الطوابق المسؤولة</label><div class="chips" id="mFloors">${floors.map(f => `<span class="chip ${selectedFloors.has(f)?'sel':''}" data-f="${esc(f)}">${esc(f)}</span>`).join('')}</div></div>
     ${isEdit ? `<div class="form-row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mActive" ${staff.is_active?'checked':''} style="width:auto"> الحساب مفعّل</label></div>` : ''}
-    <div class="form-row"><label style="display:flex;align-
+    <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mSuper" ${staff&&staff.is_super_admin?'checked':''} style="width:auto"> مسؤول رئيسي</label></div>
+    <div style="display:flex;gap:10px;margin-top:10px"><button class="btn-lime" style="height:48px;font-size:15px" id="mSave">حفظ</b
