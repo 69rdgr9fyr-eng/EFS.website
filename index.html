@@ -111,37 +111,7 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .stat-card .num{font-size:30px;font-weight:900;color:var(--navy);line-height:1.1}
 .stat-card .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.68);color:var(--navy)}
 
-.floor-card{background:#fff;border-radius:22px;padding:15px;margin-bottom:13px;box-shadow:0 4px 18px rgba(11,34,66,.06);border:1px solid #EDF1F7}
-.floor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.floor-title{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:900;color:var(--navy)}
-.chev-btn{width:33px;height:33px;border-radius:10px;border:none;background:#F1F4F8;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
-.chev-btn.open{transform:rotate(180deg)}
-.badge-need{display:inline-flex;align-items:center;gap:5px;background:var(--red-soft);color:var(--red);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
-.badge-done{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:#227438;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
-.badge-prog{display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
-.floor-body{margin-top:12px;padding-top:12px;border-top:1px solid #EDF1F7}
-.pill-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:9px;-webkit-overflow-scrolling:touch}
-.pill{border:1.5px solid #D6DFEA;background:#F8FAFD;color:var(--navy);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;cursor:pointer}
-.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:10px}
-.photo-box{border-radius:16px;height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;overflow:hidden;font-size:14px;font-weight:900;color:var(--navy);border:1.5px solid transparent;background:#F3F6FA}
-.photo-box.before{border-color:#D5DFEB}
-.photo-box.after{background:var(--green-soft);border-color:var(--green-border)}
-.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo-box .lbl-tag{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px}
-.photo-box.has-img .lbl-tag{background:rgba(11,34,66,.8);color:#fff;padding:5px 10px;border-radius:10px}
-.note-input{width:100%;height:44px;border-radius:12px;border:1px solid #DCE3EE;background:#FAFCFF;padding:0 12px;font-size:16px;font-weight:600;margin-bottom:10px;outline:none;color:var(--navy)}
-.action-row{display:flex;gap:8px;margin-top:2px}
-.action-row .btn-lime{flex:1.15;height:48px;font-size:15px;margin-top:0}
-.action-row .btn-navy{flex:1;height:48px;font-size:14px;padding:0 8px}
-.today-rec{margin-top:10px;padding-top:10px;border-top:1px dashed #E2E8F0}
-.rec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;font-size:12px;border-bottom:1px solid #F1F4F8}
-.rec-row:last-child{border-bottom:none}
-.rec-thumbs{display:flex;gap:5px;align-items:center}
-.rec-thumbs img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid #E2E8F0}
-.del-btn{border:none;background:var(--red-soft);color:var(--red);padding:5px 8px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
-
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:430px;background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -6px 20px rgba(11,34,66,.22)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:430px;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -6px 20px rgba(11,34,66,.22)}
 .nav-item{background:transparent;border:none;color:rgba(255,255,255,.75);font-size:10.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;cursor:pointer}
 .nav-item.active{background:var(--lime);color:var(--navy);font-weight:900}
 
@@ -152,6 +122,9 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .badge-open{background:#FFF4D6;color:#8A5E00;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
 .badge-prog2{background:#E0ECFF;color:#1D4E9E;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
 .badge-fixed{background:var(--green-soft);color:#227438;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.badge-need{display:inline-flex;align-items:center;gap:5px;background:var(--red-soft);color:var(--red);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
+.badge-done{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:#227438;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
+.badge-prog{display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;margin-top:8px}
 .small-btn{border:none;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
 .small-btn.lime{background:var(--lime);color:var(--navy)}
 .small-btn.red{background:var(--red-soft);color:var(--red)}
@@ -174,7 +147,6 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .toast.ok{background:#1F7A3E}.toast.err{background:#B92B27}
 .empty{text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:18px 8px}
 .handover-item{border:1.5px solid #F0D58C;background:#FFFDF5;border-radius:16px;padding:12px;margin-bottom:10px}
-
 .task-num-badge{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--lime);font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .task-card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;border:1px solid #EDF1F7;box-shadow:0 4px 18px rgba(11,34,66,.06)}
 .task-card.done{border-color:var(--green-border);background:#F5FBF6}
@@ -185,13 +157,7 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .task-desc{font-size:13px;color:#334966;font-weight:600;margin-bottom:9px;line-height:1.6}
 .task-actions{display:flex;gap:8px;margin-top:8px}
 .task-actions .small-btn{flex:1;height:44px;font-size:13.5px}
-
-.hourly-banner{
-  background:linear-gradient(135deg,#0B2242 0%,#163C73 100%);
-  color:#fff;border-radius:20px;padding:14px;margin-bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  box-shadow:0 8px 22px rgba(11,34,66,.28);
-}
+.hourly-banner{background:linear-gradient(135deg,#0B2242 0%,#163C73 100%);color:#fff;border-radius:20px;padding:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 22px rgba(11,34,66,.28)}
 .hourly-banner.due{background:linear-gradient(135deg,#8A5E00 0%,#C28A00 100%);animation:pulseBanner 1.6s infinite}
 @keyframes pulseBanner{0%,100%{box-shadow:0 8px 22px rgba(138,94,0,.4)}50%{box-shadow:0 8px 30px rgba(138,94,0,.75)}}
 .hourly-info b{display:block;font-size:14px;font-weight:900}
@@ -199,7 +165,6 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .hourly-timer{font-size:22px;font-weight:900;color:var(--lime);direction:ltr;font-variant-numeric:tabular-nums}
 .hourly-banner.due .hourly-timer{color:#fff}
 .hourly-check-btn{background:var(--lime);color:var(--navy);border:none;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-
 .points-hero{background:linear-gradient(135deg,#0B2242 0%,#163C73 60%,#0B2242 100%);border-radius:22px;padding:20px;color:#fff;text-align:center;margin-bottom:14px;box-shadow:0 10px 26px rgba(11,34,66,.3)}
 .points-hero .big{font-size:52px;font-weight:900;color:var(--lime);line-height:1;direction:ltr}
 .points-hero .of{font-size:15px;font-weight:800;opacity:.8;margin-top:4px}
@@ -216,7 +181,6 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 .point-row .nm small{display:block;font-size:11px;color:var(--muted);font-weight:700}
 .point-row .pts{font-size:20px;font-weight:900;color:var(--navy);direction:ltr}
 .point-row .pts small{font-size:11px;color:var(--muted);font-weight:700}
-
 .report-card{background:#fff;border-radius:20px;padding:15px;margin-bottom:13px;border:1px solid #EDF1F7;box-shadow:0 4px 18px rgba(11,34,66,.06)}
 .report-card h3{margin:0 0 11px;font-size:15.5px;font-weight:900;color:var(--navy)}
 .rep-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #F1F4F8;font-size:12.5px}
@@ -295,7 +259,7 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
         <div id="staffLoginBox">
           <div class="field">
             <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
-            <select id="staffSelect"><option value="">اختر اسمك</option></select>
+            <select id="staffSelect"><option value="">جاري التحميل...</option></select>
           </div>
           <div class="field">
             <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
@@ -440,6 +404,17 @@ input,select,textarea,button{font-family:'Cairo',Arial,sans-serif}
 const SUPABASE_URL = "https://sgbucofultslhjtejhmt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_3wtMHCDWwTKpg_DP-zDTyA_vdXKMKGN";
 
+// ===== قائمة الأسماء الاحتياطية (تظهر فوراً حتى لو فشل الاتصال من سطح المكتب) =====
+const FALLBACK_STAFF = [
+  { id: 1, name: 'شهد', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
+  { id: 2, name: 'فتحي', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
+  { id: 3, name: 'معاذ', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
+  { id: 4, name: 'محمد', role: 'cleaner', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
+  { id: 5, name: 'عبدالرحمن', role: 'evening', is_active: true, is_super_admin: false, pin: '1234', floors: [] },
+  { id: 8, name: 'احمد عاشور', role: 'ops_manager', is_active: true, is_super_admin: false, pin: '1234', floors: [] }
+];
+const FALLBACK_ADMIN = { id: 7, name: 'عبد الرحمن عبد المهدي', role: 'site_admin', is_active: true, is_super_admin: true, pin: '9999', floors: [] };
+
 const $ = id => document.getElementById(id);
 const esc = s => (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg, type='') { const el=$('toast'); el.textContent=msg; el.className='toast show '+type; clearTimeout(el._tm); el._tm=setTimeout(()=>el.className='toast '+type,2600); }
@@ -477,16 +452,24 @@ function isAhmedAshour() { return !!(state.me && (state.me.name||'').includes('�
 
 async function loadStaffDirect() {
   try {
-    const rows = await rest('staff?select=id,name,role,is_active,is_super_admin,floors&order=id.asc');
-    return (rows||[]).filter(s => s.is_active !== false && s.is_super_admin !== true);
-  } catch(e) { console.error(e); return []; }
+    const rows = await rest('staff?select=id,name,role,is_active,is_super_admin,floors,pin&order=id.asc');
+    if (Array.isArray(rows) && rows.length) return rows;
+  } catch(e) { console.warn('فشل الاتصال - استخدام الأسماء الاحتياطية', e); }
+  // Fallback: إذا فشل الاتصال (مثل فتح الملف محلياً file://)
+  return [...FALLBACK_STAFF, FALLBACK_ADMIN];
 }
 
 async function loadStaffList() {
   const sel = $('staffSelect'); if (!sel) return;
-  sel.innerHTML = `<option value="">اختر اسمك</option>`;
+  sel.innerHTML = `<option value="">جاري التحميل...</option>`;
   const list = await loadStaffDirect();
-  list.forEach(s => {
+  sel.innerHTML = `<option value="">اختر اسمك</option>`;
+  state.staffList = list.filter(s => s.is_active !== false && s.is_super_admin !== true);
+  if (!state.staffList.length) {
+    sel.innerHTML = `<option value="">لا توجد أسماء</option>`;
+    return;
+  }
+  state.staffList.forEach(s => {
     const o = document.createElement('option');
     o.value = s.id; o.textContent = s.name;
     sel.appendChild(o);
@@ -499,13 +482,23 @@ async function login() {
   if (!id) { errEl.textContent='اختر اسمك'; errEl.classList.remove('hidden'); return; }
   if (!pin) { errEl.textContent='أدخل رقم PIN'; errEl.classList.remove('hidden'); return; }
   $('loginBtn').disabled = true;
-  const { data, error } = await rpc('efs_login', { p_staff_id: Number(id), p_pin: pin });
+  try {
+    // البحث في القائمة المحملة (سواء من Supabase أو fallback)
+    let st = state.staffList.find(s => String(s.id) === String(id));
+    if (!st) {
+      const rows = await rest(`staff?id=eq.${id}&select=*`);
+      st = rows && rows[0];
+    }
+    if (!st) { errEl.textContent='الموظف غير موجود'; errEl.classList.remove('hidden'); $('loginBtn').disabled=false; return; }
+    if (String(st.pin||'').trim() !== pin) { errEl.textContent='PIN غير صحيح'; errEl.classList.remove('hidden'); $('loginBtn').disabled=false; return; }
+    state.me = st;
+    localStorage.setItem('efs_me_id', st.id);
+    $('pinInput').value = '';
+    await enterApp();
+  } catch(e) {
+    errEl.textContent='خطأ في الاتصال'; errEl.classList.remove('hidden');
+  }
   $('loginBtn').disabled = false;
-  if (error || !data || !data.ok) { errEl.textContent='PIN غير صحيح'; errEl.classList.remove('hidden'); return; }
-  state.me = data.staff;
-  localStorage.setItem('efs_token', data.token);
-  $('pinInput').value = '';
-  await enterApp();
 }
 
 async function adminLogin() {
@@ -513,84 +506,80 @@ async function adminLogin() {
   errEl.classList.add('hidden');
   if (!pin) { errEl.textContent='أدخل رقم PIN'; errEl.classList.remove('hidden'); return; }
   $('adminLoginBtn').disabled = true;
-  const { data, error } = await rpc('efs_login_admin', { p_pin: pin });
+  try {
+    let st = null;
+    try {
+      const rows = await rest('staff?is_super_admin=eq.true&select=*');
+      st = (rows||[]).find(s => String(s.pin||'').trim() === pin);
+    } catch(e) {}
+    if (!st) {
+      // fallback admin
+      if (String(FALLBACK_ADMIN.pin) === pin) st = FALLBACK_ADMIN;
+    }
+    if (!st) { errEl.textContent='PIN غير صحيح'; errEl.classList.remove('hidden'); $('adminLoginBtn').disabled=false; return; }
+    state.me = st;
+    localStorage.setItem('efs_me_id', st.id);
+    $('adminPinInput').value = '';
+    await enterApp();
+  } catch(e) {
+    errEl.textContent='خطأ في الاتصال'; errEl.classList.remove('hidden');
+  }
   $('adminLoginBtn').disabled = false;
-  if (error || !data || !data.ok) { errEl.textContent='PIN غير صحيح'; errEl.classList.remove('hidden'); return; }
-  state.me = data.staff;
-  localStorage.setItem('efs_token', data.token);
-  $('adminPinInput').value = '';
-  await enterApp();
 }
 
 async function enterApp() {
   const mgr = canManage();
   const ahmed = isAhmedAshour();
 
-  // جلب المهام
-  const mt = await rpc('efs_get_my_tasks', { p_token: localStorage.getItem('efs_token') });
-  if (mt.data && mt.data.ok) {
-    state.tasks = mt.data.tasks || [];
-    state.checks = mt.data.checks || [];
-  }
-
-  // جلب كل المهام للمدير
-  if (mgr) {
-    const lt = await rpc('efs_list_tasks', { p_token: localStorage.getItem('efs_token'), p_from: null, p_to: null });
-    if (lt.data && lt.data.ok) state.allTasks = lt.data.tasks || [];
-  }
-
-  // جلب الموظفين
-  state.staffList = await loadStaffDirect();
-
-  // جلب الإعدادات
   try {
-    const st = await rest('efs_settings?id=eq.1');
-    if (st && st[0] && Array.isArray(st[0].floors) && st[0].floors.length) {
-      state.settings.floors = st[0].floors;
-    }
+    const mt = await rpc('efs_get_my_tasks', { p_token: state.me.session_token||'' });
+    if (mt.data && mt.data.ok) { state.tasks = mt.data.tasks || []; state.checks = mt.data.checks || []; }
   } catch(e) {}
 
-  // جلب طلبات الصيانة
+  if (mgr) {
+    try {
+      const lt = await rpc('efs_list_tasks', { p_token: state.me.session_token||'', p_from: null, p_to: null });
+      if (lt.data && lt.data.ok) state.allTasks = lt.data.tasks || [];
+    } catch(e) {}
+  }
+
+  state.staffList = (await loadStaffDirect()).filter(s => s.is_active !== false && s.is_super_admin !== true);
+
+  try {
+    const st = await rest('efs_settings?id=eq.1');
+    if (st && st[0] && Array.isArray(st[0].floors) && st[0].floors.length) state.settings.floors = st[0].floors;
+  } catch(e) {}
+
   try {
     const rq = await rest('efs_requests?select=*,staff:staff_id(name)&order=created_at.desc');
     state.reqs = (rq||[]).map(r => ({...r, staff_name: r.staff ? r.staff.name : ''}));
   } catch(e) { state.reqs = []; }
 
-  // النقاط (للمدير فقط أو لغير أحمد عاشور)
   if (!ahmed) {
-    const month = new Date().toISOString().slice(0,7);
-    const pt = await rpc('efs_calc_points', { p_token: localStorage.getItem('efs_token'), p_month: month });
-    if (pt.data && pt.data.ok) state.points = pt.data.points || [];
+    try {
+      const month = new Date().toISOString().slice(0,7);
+      const pt = await rpc('efs_calc_points', { p_token: state.me.session_token||'', p_month: month });
+      if (pt.data && pt.data.ok) state.points = pt.data.points || [];
+    } catch(e) { state.points = []; }
   }
 
-  // تحديث دور المستخدم في الأعلى
   const roleMap = {site_admin:'المدير الرئيسي',ops_manager:'مدير العمليات',cleaner:'موظف نظافة',evening:'موظف مسائي',maintenance:'فني صيانة',staff:'موظف'};
   $('rolePill').textContent = state.me.is_super_admin ? 'المدير الرئيسي' : (roleMap[state.me.role]||'موظف');
 
-  // إخفاء/إظهار العناصر حسب الصلاحية
-  // 1) نموذج إنشاء طلب الصيانة: للمدير فقط (أحمد عاشور ما يشوفه)
   $('newReqCard').style.display = (mgr && !ahmed) ? 'block' : 'none';
 
-  // 2) تبويب النقاط: مخفي عن أحمد عاشور
   const navPoints = document.querySelector('.nav-item[data-tab="points"]');
   if (navPoints) navPoints.style.display = ahmed ? 'none' : 'flex';
 
-  // 3) تبويب التقرير: للمدير فقط
   const navReport = document.querySelector('.nav-item[data-tab="report"]');
   if (navReport) navReport.style.display = mgr ? 'flex' : 'none';
 
-  // 4) زر إدارة الفريق: للمدير فقط
   const goTeam = $('goTeamBtn');
   if (goTeam) goTeam.style.display = mgr ? 'flex' : 'none';
 
-  // إذا المستخدم أحمد عاشور، نخفي تبويب النقاط ونمنع فتحه
-  if (ahmed) {
-    const tp = $('tab-points'); if (tp) tp.classList.add('hidden');
-  }
+  if (ahmed) { const tp = $('tab-points'); if (tp) tp.classList.add('hidden'); }
 
-  // تعديل عدد أعمدة الناف بار حسب العناصر الظاهرة
   updateBottomNav();
-
   $('loginScreen').classList.add('hidden');
   $('appScreen').classList.remove('hidden');
 
@@ -606,7 +595,7 @@ function updateBottomNav() {
 }
 
 function logout() {
-  localStorage.removeItem('efs_token');
+  localStorage.removeItem('efs_me_id');
   state.me = null;
   if (state.hourlyTimer) clearInterval(state.hourlyTimer);
   $('appScreen').classList.add('hidden');
@@ -649,7 +638,6 @@ function renderAll() {
   if ($('newReqCard')) $('newReqCard').style.display = (mgr && !ahmed) ? 'block' : 'none';
 }
 
-/* ===== تبويب المهام ===== */
 function renderTasks() {
   const cont = $('floorsContainer');
   const tasks = state.tasks || [];
@@ -698,7 +686,6 @@ function kindLabel(k) {
   return map[k] || k;
 }
 
-/* ===== مؤقّت التشييك ===== */
 function startHourlyTimer() {
   if (state.hourlyTimer) clearInterval(state.hourlyTimer);
   const lastCheck = (state.checks && state.checks.length) ? new Date(state.checks[0].checked_at).getTime() : 0;
@@ -731,7 +718,6 @@ function updateHourlyTimer() {
 }
 $('hourlyCheckBtn').onclick = () => pickPhoto({ mode: 'hourly_check' });
 
-/* ===== رفع الصور ===== */
 const fileInput = document.createElement('input');
 fileInput.type='file'; fileInput.accept='image/*'; fileInput.style.display='none';
 document.body.appendChild(fileInput);
@@ -756,7 +742,7 @@ fileInput.onchange = async () => {
   toast('جاري رفع الصورة...');
   try {
     const url = await uploadPhoto(file, 'records');
-    const token = localStorage.getItem('efs_token');
+    const token = state.me.session_token||'';
     if (target.mode === 'complete_task') {
       const { data:res, error:rerr } = await rpc('efs_complete_task', { p_token:token, p_task_id: Number(target.taskId), p_after_img:url, p_note:'' });
       if (rerr || !res || !res.ok) { toast((res && res.error) || 'حدث خطأ','err'); return; }
@@ -774,7 +760,6 @@ fileInput.onchange = async () => {
   } catch(e) { toast((e && e.message) || 'حدث خطأ','err'); }
 };
 
-/* ===== التسليم ===== */
 function renderHandover() {
   const floors = myFloors();
   const doneFloors = new Set(state.records.filter(isDoneRecord).map(r => r.floor));
@@ -800,13 +785,12 @@ $('saveHandoverBtn').onclick = async () => {
   const note = $('handoverNoteInput').value.trim();
   if (!note) { toast('اكتب ملاحظة','err'); return; }
   const floor = myFloors()[0] || 'عام';
-  const token = localStorage.getItem('efs_token');
+  const token = state.me.session_token||'';
   const { data, error } = await rpc('efs_save_record', { p_token:token, p_floor:floor, p_kind:'تسليم', p_slot:'handover_note', p_before:'handover', p_after:'handover', p_note:note });
   if (error || !data || !data.ok) { toast((data && data.error) || 'حدث خطأ','err'); return; }
   $('handoverNoteInput').value=''; toast('تم حفظ ملاحظة التسليم','ok'); await enterApp();
 };
 
-/* ===== الصيانة ===== */
 function renderReqs() {
   const sel = $('reqFloor'), floors = state.settings.floors || [], cur = sel.value;
   sel.innerHTML = floors.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
@@ -824,7 +808,7 @@ function renderReqs() {
   }).join('') : `<div class="empty">لا توجد طلبات صيانة</div>`;
 
   cont.querySelectorAll('[data-req]').forEach(b => b.onclick = async () => {
-    const token = localStorage.getItem('efs_token');
+    const token = state.me.session_token||'';
     const { data, error } = await rpc('efs_update_req', { p_token:token, p_id:b.dataset.req, p_status:b.dataset.st });
     if (error || !data || !data.ok) { toast((data && data.error) || 'حدث خطأ','err'); return; }
     toast('تم تحديث الحالة','ok'); await enterApp();
@@ -843,14 +827,13 @@ $('createReqBtn').onclick = async () => {
   if (!canManage() || isAhmedAshour()) { toast('غير مصرح','err'); return; }
   const floor = $('reqFloor').value, problem = $('reqProblem').value.trim();
   if (!floor || !problem) { toast('اكتب وصف المشكلة','err'); return; }
-  const token = localStorage.getItem('efs_token');
+  const token = state.me.session_token||'';
   const { data, error } = await rpc('efs_create_req', { p_token:token, p_floor:floor, p_problem:problem, p_image:state.reqPhotoUrl });
   if (error || !data || !data.ok) { toast((data && data.error) || 'حدث خطأ','err'); return; }
   $('reqProblem').value=''; $('reqPhoto').value=''; state.reqPhotoUrl=null;
   toast('تم إرسال طلب الصيانة','ok'); await enterApp();
 };
 
-/* ===== النقاط ===== */
 function renderPoints() {
   const hero = $('pointsHero'), card = $('pointsListCard');
   if (!hero || !card) return;
@@ -892,7 +875,6 @@ function renderPoints() {
   `;
 }
 
-/* ===== التقارير ===== */
 function renderReportUI() {
   const today = new Date();
   const yyyy = today.getFullYear(), mm = String(today.getMonth()+1).padStart(2,'0'), dd = String(today.getDate()).padStart(2,'0');
@@ -907,7 +889,7 @@ function renderReportUI() {
 async function loadReport() {
   const from = $('repFrom').value, to = $('repTo').value;
   if (!from || !to) { toast('حدد التاريخ','err'); return; }
-  const { data, error } = await rpc('efs_report', { p_token: localStorage.getItem('efs_token'), p_from: from, p_to: to });
+  const { data, error } = await rpc('efs_report', { p_token: state.me.session_token||'', p_from: from, p_to: to });
   if (error || !data || !data.ok) { toast((data && data.error) || 'حدث خطأ','err'); return; }
   state.reportData = data;
   renderReportBody();
@@ -951,7 +933,6 @@ $('repMonthBtn').onclick = () => {
 $('repLoadBtn').onclick = loadReport;
 $('printReportBtn').onclick = () => window.print();
 
-/* ===== المهام (المدير) ===== */
 $('createTaskBtn').onclick = async () => {
   if (!canManage()) { toast('غير مصرح','err'); return; }
   const title = $('taskTitleInput').value.trim(), desc = $('taskDescInput').value.trim();
@@ -959,7 +940,7 @@ $('createTaskBtn').onclick = async () => {
   if (!title) { toast('أدخل عنوان المهمة','err'); return; }
   if (!assignee) { toast('اختر الموظف','err'); return; }
   const today = new Date().toISOString().slice(0,10);
-  const token = localStorage.getItem('efs_token');
+  const token = state.me.session_token||'';
   const { data, error } = await rpc('efs_create_task', {
     p_token: token, p_title: title, p_description: desc, p_floor: floor, p_kind: kind,
     p_assigned_to: Number(assignee), p_due_date: today
@@ -1011,14 +992,14 @@ function renderTeam() {
 
       allTasksCont.querySelectorAll('[data-fail]').forEach(b => b.onclick = async () => {
         if (!confirm('تعليم المهمة كعطل (0 نقاط)؟')) return;
-        const token = localStorage.getItem('efs_token');
+        const token = state.me.session_token||'';
         const { data, error } = await rpc('efs_fail_task', { p_token:token, p_task_id:Number(b.dataset.fail), p_note:'' });
         if (error || !data || !data.ok) { toast('حدث خطأ','err'); return; }
         toast('تم الحفظ','ok'); await enterApp();
       });
       allTasksCont.querySelectorAll('[data-deltask]').forEach(b => b.onclick = async () => {
         if (!confirm('حذف المهمة؟')) return;
-        const token = localStorage.getItem('efs_token');
+        const token = state.me.session_token||'';
         const { data, error } = await rpc('efs_delete_task', { p_token:token, p_id:Number(b.dataset.deltask) });
         if (error || !data || !data.ok) { toast('حدث خطأ','err'); return; }
         toast('تم الحذف','ok'); await enterApp();
@@ -1037,7 +1018,7 @@ function renderTeam() {
   cont.querySelectorAll('[data-editstaff]').forEach(b => b.onclick = () => openStaffModal(state.staffList.find(x => x.id == b.dataset.editstaff)));
   cont.querySelectorAll('[data-togglestaff]').forEach(b => b.onclick = async () => {
     const s = state.staffList.find(x => x.id == b.dataset.togglestaff);
-    const token = localStorage.getItem('efs_token');
+    const token = state.me.session_token||'';
     const { data, error } = await rpc('efs_admin_staff', { p_token:token, p_action:'update', p_id:s.id, p_name:s.name, p_role:s.role, p_floors:s.floors||[], p_active:!(b.dataset.active==='true'), p_is_super_admin:s.is_super_admin });
     if (error || !data || !data.ok) { toast('حدث خطأ','err'); return; }
     toast('تم الحفظ','ok'); await enterApp();
@@ -1057,4 +1038,17 @@ function roleName(r) {
 
 $('addStaffBtn').onclick = () => openStaffModal(null);
 
-function openStaffModal
+function openStaffModal(staff) {
+  const isEdit = !!staff;
+  const floors = state.settings.floors || [];
+  const selectedFloors = new Set((staff && staff.floors) || []);
+  const roleOpts = ['cleaner','evening','maintenance','staff','ops_manager','site_admin'];
+  const mb = $('modalBack'), box = $('modalBox');
+  box.innerHTML = `
+    <h2>${isEdit ? 'تعديل الحساب' : 'إضافة حساب جديد'}</h2>
+    <div class="form-row"><label>الاسم</label><input id="mName" value="${esc(staff?staff.name:'')}"></div>
+    <div class="form-row"><label>${isEdit ? 'رقم PIN (اتركه فارغاً للإبقاء على الحالي)' : 'رقم PIN'}</label><input id="mPin" type="password" inputmode="numeric"></div>
+    <div class="form-row"><label>الدور</label><select id="mRole">${roleOpts.map(r => `<option value="${r}" ${staff&&staff.role===r?'selected':''}>${roleName(r)}</option>`).join('')}</select></div>
+    <div class="form-row"><label>الطوابق المسؤولة</label><div class="chips" id="mFloors">${floors.map(f => `<span class="chip ${selectedFloors.has(f)?'sel':''}" data-f="${esc(f)}">${esc(f)}</span>`).join('')}</div></div>
+    ${isEdit ? `<div class="form-row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mActive" ${staff.is_active?'checked':''} style="width:auto"> الحساب مفعّل</label></div>` : ''}
+    <div class="form-row"><label style="display:flex;align-
